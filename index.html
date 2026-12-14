@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Google Sheet Display</title>
+    <style>
+        /* Removes margins and makes the sheet fill the entire screen */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe id="sheetFrame" src=""></iframe>
+
+    <script>
+        // 1. Paste your Google Sheet "Publish to web" link inside the quotes below
+        const baseUrl = "https://docs.google.com/presentation/d/e/2PACX-1vSrt2ySK9BsZoL44hWX-wOPPcvffyri-A6rtzrSzVeGtFBKvRkUb1_lnxgPg1cpE4LunefcRY117tmZ/pubembed?start=true&loop=true&delayms=10000" frameborder="0" width="1440" height="839" allowfullscreen="true" &widget=false&headers=false&chrome=false";
+
+        // 2. Set your refresh rate in seconds (e.g., 60 = 1 minute)
+        const refreshSeconds = 60;
+
+        // URL parameters to hide toolbars, grid headers, and bottom sheet tabs
+        const cleanParams = "widget=false&headers=false&chrome=false";
+
+        const iframe = document.getElementById("sheetFrame");
+
+        function loadFreshSheet() {
+            // Appends clean view parameters and a unique timestamp to bypass caching
+            const separator = baseUrl.includes("?") ? "&" : "?";
+            iframe.src = `${baseUrl}${separator}${cleanParams}&t=${new Date().getTime()}`;
+        }
+
+        // Load immediately on open, then refresh on the set interval
+        loadFreshSheet();
+        setInterval(loadFreshSheet, refreshSeconds * 1000);
+    </script>
+
+</body>
+</html>
